@@ -1,0 +1,33 @@
+server:
+port: 8080
+
+
+spring:
+application:
+name: api-gateway
+cloud:
+gateway:
+discovery:
+locator:
+enabled: true
+routes:
+- id: microservicio-usuarios
+uri: lb://microservicio-usuarios
+predicates:
+- Path=/api/usuarios/**
+
+
+    - id: microservicio-libros
+      uri: lb://microservicio-libros
+      predicates:
+        - Path=/api/libros/**
+
+    - id: microservicio-prestamos
+      uri: lb://microservicio-prestamos
+      predicates:
+        - Path=/api/prestamos/**
+
+eureka:
+client:
+service-url:
+defaultZone: http://localhost:8761/eureka/

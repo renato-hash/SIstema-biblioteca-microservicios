@@ -1,0 +1,7 @@
+CREATE TABLE reportes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    contenido TEXT NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    fecha_generacion DATETIME NOT NULL
+);

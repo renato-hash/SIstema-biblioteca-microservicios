@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="servidor-eureka" />
+        <module name="microservicio-auditoria" />
+        <module name="microservicio-notificaciones" />
+        <module name="microservicio-reservas" />
+        <module name="api-gateway" />
+        <module name="microservicio-sistema" />
+        <module name="microservicio-devoluciones" />
+        <module name="servicio-prestamos" />
+        <module name="microservicio-multas" />
+      </profile>
+      <profile name="Annotation profile for microservicio-usuarios" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+        </processorPath>
+        <module name="microservicio-usuarios" />
+        <module name="microservicio-libros" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="api-gateway" options="-parameters" />
+      <module name="microservicio-auditoria" options="-parameters" />
+      <module name="microservicio-devoluciones" options="-parameters" />
+      <module name="microservicio-libros" options="-parameters" />
+      <module name="microservicio-multas" options="-parameters" />
+      <module name="microservicio-notificaciones" options="-parameters" />
+      <module name="microservicio-reservas" options="-parameters" />
+      <module name="microservicio-sistema" options="-parameters" />
+      <module name="microservicio-usuarios" options="-parameters" />
+      <module name="servicio-prestamos" options="-parameters" />
+      <module name="servidor-eureka" options="-parameters" />
+    </option>
+  </component>
+</project>

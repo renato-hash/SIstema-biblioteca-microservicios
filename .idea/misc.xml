@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/api-gateway/api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/servidor-eureka/servidor-eureka/pom.xml" />
+        <option value="$PROJECT_DIR$/servicio-prestamos/servicio-prestamos/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicio-libros/microservicio-libros-20260511T183212Z-3-001/microservicio-libros/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicio-multas/microservicio-multas/microservicio-multas/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicio-reservas/microservicio-reservas/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicio-usuarios/microservicio-usuarios/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicio-auditoria/microservicio-auditoria/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicio-inventario/microservicio-inventario/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicio-devoluciones/microservicio-devoluciones/microservicio-devoluciones/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicio-notificaciones/microservicio-notificaciones/microservicio-notificaciones/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="25" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>
