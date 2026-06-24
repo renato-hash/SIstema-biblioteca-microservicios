@@ -1,13 +1,12 @@
-package com.biblioteca.api_gateway.gateway;
+package com.biblioteca.usuarios;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ApiGatewayApplication {
+public class MicroservicioUsuariosApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(ApiGatewayApplication.class, args);
+        SpringApplication.run(MicroservicioUsuariosApplication.class, args);
     }
-
 }

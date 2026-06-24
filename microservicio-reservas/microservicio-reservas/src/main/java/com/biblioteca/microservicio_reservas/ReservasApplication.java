@@ -7,7 +7,8 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 @SpringBootApplication
 @EnableFeignClients
 public class ReservasApplication {
+
 	public static void main(String[] args) {
-		SpringApplication.run(ReservasApplication.class, args);
+		SpringApplication.run(ReservasApplication.class,args);
 	}
 }
