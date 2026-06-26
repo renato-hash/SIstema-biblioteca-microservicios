@@ -1,4 +1,4 @@
-package com.biblioteca.prestamos.service;
+package com.biblioteca.servicio_prestamos;
 
 import com.biblioteca.prestamos.client.LibroClient;
 import com.biblioteca.prestamos.client.UsuarioClient;
@@ -7,6 +7,7 @@ import com.biblioteca.prestamos.dto.PrestamoRequest;
 import com.biblioteca.prestamos.dto.UsuarioDTO;
 import com.biblioteca.prestamos.entity.Prestamo;
 import com.biblioteca.prestamos.repository.PrestamoRepository;
+import com.biblioteca.prestamos.service.PrestamoService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
