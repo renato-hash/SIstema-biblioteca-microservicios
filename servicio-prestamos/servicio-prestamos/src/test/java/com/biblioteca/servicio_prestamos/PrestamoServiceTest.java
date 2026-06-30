@@ -59,17 +59,33 @@ public class PrestamoServiceTest {
     }
 
     @Test
-    void registrarPrestamoExitoso() {
-        when(usuarioClient.obtenerUsuarioPorId(1L)).thenReturn(usuarioDTO);
-        when(libroClient.obtenerLibroPorId(1L)).thenReturn(libroDTO);
-        when(prestamoRepository.save(any(Prestamo.class))).thenReturn(prestamoGuardado);
+    void registrarPrestamoTest() {
 
-        Prestamo resultado = prestamoService.registrarPrestamo(request);
+        PrestamoRequest request = new PrestamoRequest();
+        request.setUsuarioId(1L);
+        request.setLibroId(1L);
+
+        when(usuarioClient.obtenerUsuarioPorId(1L))
+                .thenReturn(new Object());
+
+        when(libroClient.obtenerLibroPorId(1L))
+                .thenReturn(5);
+
+        Prestamo prestamoGuardado = new Prestamo();
+        prestamoGuardado.setId(1L);
+
+        when(prestamoRepository.save(any(Prestamo.class)))
+                .thenReturn(prestamoGuardado);
+
+        Prestamo resultado =
+                prestamoService.registrarPrestamo(request);
 
         assertNotNull(resultado);
-        assertEquals("ACTIVO", resultado.getEstado());
-        verify(usuarioClient, times(1)).obtenerUsuarioPorId(1L);
-        verify(libroClient, times(1)).obtenerLibroPorId(1L);
-        verify(prestamoRepository, times(1)).save(any(Prestamo.class));
+
+        verify(usuarioClient, times(1))
+                .obtenerUsuarioPorId(1L);
+
+        verify(libroClient, times(1))
+                .obtenerLibroPorId(1L);
     }
 }

@@ -1,10 +1,8 @@
-package com.biblioteca.libros.controller;
+package com.biblioteca.usuarios.controller;
 
-import com.biblioteca.libros.service.JwtService;
+import com.biblioteca.usuarios.service.JwtService;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -12,15 +10,17 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
     @PostMapping("/login")
     public String login(@RequestBody LoginRequest request) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
-        );
+
         return jwtService.generateToken(request.getUsername());
+    }
+
+    @GetMapping("/test")
+    public String test() {
+        return "AUTH FUNCIONA";
     }
 }
 

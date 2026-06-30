@@ -4,7 +4,7 @@ import com.biblioteca.usuarios.dto.UsuarioDTO;
 import com.biblioteca.usuarios.model.Usuario;
 import com.biblioteca.usuarios.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; // Requisito obligatorio
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,66 +17,107 @@ public class UsuarioServiceImpl implements UsuarioService {
     private UsuarioRepository usuarioRepository;
 
     @Autowired
-    private BCryptPasswordEncoder passwordEncoder; // Para el cifrado de credenciales
+    private BCryptPasswordEncoder passwordEncoder;
 
     @Override
     public UsuarioDTO guardarUsuario(UsuarioDTO dto) {
-        // 1. Convertir DTO a Entidad (Mapeo manual para asegurar control)
+
         Usuario usuario = new Usuario();
+
         usuario.setNombre(dto.getNombre());
         usuario.setEmail(dto.getEmail());
-        usuario.setRol(dto.getRol()); // Bibliotecario o Socio
+        usuario.setRol(dto.getRol());
 
-        // 2. Cifrado obligatorio de contraseña con BCrypt [4, 5]
-        usuario.setPassword(passwordEncoder.encode(dto.getPassword()));
+        usuario.setPassword(
+                passwordEncoder.encode(dto.getPassword())
+        );
 
-        // 3. Persistencia en la base de datos independiente [6, 7]
         Usuario guardado = usuarioRepository.save(usuario);
 
-        // 4. Retornar DTO (Nunca devolver la entidad directamente) [2, 3]
         return convertirADto(guardado);
     }
 
     @Override
     public List<UsuarioDTO> obtenerTodos() {
-        return usuarioRepository.findAll().stream()
+
+        return usuarioRepository.findAll()
+                .stream()
                 .map(this::convertirADto)
                 .collect(Collectors.toList());
     }
 
     @Override
     public UsuarioDTO obtenerPorId(Long id) {
-        Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        Usuario usuario = usuarioRepository
+                .findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Usuario no encontrado con ID: " + id
+                        )
+                );
+
         return convertirADto(usuario);
     }
 
     @Override
     public UsuarioDTO actualizar(Long id, UsuarioDTO dto) {
-        Usuario existente = usuarioRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        Usuario existente = usuarioRepository
+                .findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Usuario no encontrado con ID: " + id
+                        )
+                );
 
         existente.setNombre(dto.getNombre());
         existente.setEmail(dto.getEmail());
-        if(dto.getPassword() != null) {
-            existente.setPassword(passwordEncoder.encode(dto.getPassword()));
+        existente.setRol(dto.getRol());
+
+        if(dto.getPassword() != null &&
+                !dto.getPassword().isEmpty()) {
+
+            existente.setPassword(
+                    passwordEncoder.encode(
+                            dto.getPassword()
+                    )
+            );
         }
 
-        return convertirADto(usuarioRepository.save(existente));
+        Usuario actualizado =
+                usuarioRepository.save(existente);
+
+        return convertirADto(actualizado);
     }
 
     @Override
     public void eliminar(Long id) {
-        usuarioRepository.deleteById(id);
+
+        Usuario usuario = usuarioRepository
+                .findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Usuario no encontrado con ID: " + id
+                        )
+                );
+
+        usuarioRepository.delete(usuario);
     }
 
-    // Método auxiliar de mapeo (Requisito de usar DTOs) [2, 3]
     private UsuarioDTO convertirADto(Usuario entidad) {
+
         UsuarioDTO dto = new UsuarioDTO();
+
         dto.setId(entidad.getId());
         dto.setNombre(entidad.getNombre());
         dto.setEmail(entidad.getEmail());
+
+        // nunca devolver password
+        dto.setPassword(null);
+
         dto.setRol(entidad.getRol());
+
         return dto;
     }
 }

@@ -1,12 +1,14 @@
 package com.biblioteca.prestamos.client;
 
-import com.biblioteca.prestamos.dto.UsuarioDTO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "microservicio-usuarios")
+@FeignClient(name = "MICROSERVICIO-USUARIOS")
 public interface UsuarioClient {
+
     @GetMapping("/api/usuarios/{id}")
-    UsuarioDTO obtenerUsuarioPorId(@PathVariable Long id);
+    Object obtenerUsuarioPorId(
+            @PathVariable Long id
+    );
 }
